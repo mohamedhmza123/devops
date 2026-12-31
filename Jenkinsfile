@@ -23,13 +23,13 @@ stages {
     stage('test playbook') {
         steps {
             echo 'Running Ansible syntax check...'
-            sh 'ansible-playbook -i inventory ansible-playbook.yml --syntax-check'
+            sh 'ansible-playbook -i inventory ansible.yml --syntax-check'
         }
     }
     stage('Deploy to Host') {
         steps {
             echo 'Executing Ansible deployment playbook...'
-            sh 'ansible-playbook -i inventory ansible-playbook.yml'
+            sh 'ansible-playbook -i inventory ansible.yml'
         }
     }
 
