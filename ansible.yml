@@ -1,16 +1,30 @@
 ---
-   - name: "Build container with ansible"
-     hosts: all 
-     tasks:
-      - name: build docker image from dockerfile
-        command: docker build -t myimage-task .
+  - name: "Build container with ansible"
+    hosts: all
+    become: yes
+    vars:
+      image_name: "mohamedhmza123/myimage-task:latest"
+      container_name: "1st-container"
+    
+    tasks:
+      - name: pull image from Docker Hub
+        ansible.builtin.command:
+          cmd: "docker pull {{ image_name }}"
 
-      - name: create tag to image
-        command: docker tag myimage-task mohamedhmza123/myimage-task:latest
-
-      - name: push image to dockerhub
-        command: docker push mohamedhmza123/myimage-task:latest
-
-      - name: run container from image
-        command: docker run -d --name 1st-container -p 8000:80 myimage-task
+      - name: remove old container 
+        ansible.builtin.command:
+          cmd: "docker rm -f {{ container_name }}"
+        ignore_errors: yes
       
+      - name: run container from image
+        ansible.builtin.command:
+          cmd: "docker run -d --name {{ container_name }} --restart=always -p 4000:80 {{ image_name }}"
+         
+      - name: "Check if container is running"
+        ansible.builtin.command:
+          cmd: "docker ps "
+        register: container_status
+
+      - name: "Display container status"
+        ansible.builtin.debug:
+          msg: "{{ container_status.stdout_lines }}"  
