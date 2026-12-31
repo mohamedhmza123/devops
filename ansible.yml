@@ -12,5 +12,5 @@
         command: docker push mohamedhmza123/myimage-task:latest
 
       - name: run container from image
-        command: docker run -d --name first-container -p 8000:80 myimage-task
+        command: docker run -d --name 1st-container -p 8000:80 myimage-task
       
